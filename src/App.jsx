@@ -60,8 +60,8 @@ const CHECKIN_FEELINGS = ["Mierīgs", "FOMO", "Bailes", "Sajūsmināts", "Garlai
 
 const REPLACEMENT_ACTIVITIES = {
   "5 minūtes": ["Izlasi 5 lapaspuses", "10 atspiešanās", "Iemācies 5 vārdus vācu valodā", "Sakārto kaut ko nelielu"],
-  "20\u201330 minūtes": ["Aizej pastaigā", "Palasi", "Papēti elektrības / augstsprieguma tēmas", "Padomā par biznesa idejām", "Izstaipies"],
-  "1\u20132 stundas": ["Skrien", "Ej uz sporta zāli", "Pievērsies karjeras attīstībai", "Iemācies jaunu tehnisku prasmi", "Padarbojies pie biznesa projekta", "Izveido kaut ko noderīgu"],
+  "20–30 minūtes": ["Aizej pastaigā", "Palasi", "Papēti elektrības / augstsprieguma tēmas", "Padomā par biznesa idejām", "Izstaipies"],
+  "1–2 stundas": ["Skrien", "Ej uz sporta zāli", "Pievērsies karjeras attīstībai", "Iemācies jaunu tehnisku prasmi", "Padarbojies pie biznesa projekta", "Izveido kaut ko noderīgu"],
 };
 
 const GOAL_CATEGORIES = ["Career", "Business", "Skills", "Fitness", "Personal"];
@@ -207,7 +207,7 @@ async function safeSet(key, value) {
 const uid = () => Math.random().toString(36).slice(2, 10);
 const todayISO = () => new Date().toISOString().slice(0, 10);
 function fmtDate(d) {
-  if (!d) return "\u2014";
+  if (!d) return "—";
   const dt = new Date(d);
   return dt.toLocaleDateString("lv-LV", { day: "numeric", month: "long", year: "numeric" });
 }
@@ -242,7 +242,7 @@ function disciplineStreak(eveningCheckins) {
   (eveningCheckins || []).forEach((c) => { byDate[c.date] = c; });
   let streak = 0;
   let cursor = todayISO();
-  // today may not be logged yet \u2014 start counting from yesterday if today is missing
+  // today may not be logged yet — start counting from yesterday if today is missing
   if (!byDate[cursor]) cursor = addDays(cursor, -1);
   while (byDate[cursor] && byDate[cursor].followedPlan === "JĀ") {
     streak++;
@@ -446,7 +446,7 @@ export default function App() {
   if (!loaded) {
     return (
       <div className="min-h-screen bg-[#0A0B0D] flex items-center justify-center">
-        <div className="text-[#8B8D93] font-mono text-xs tracking-widest uppercase animate-pulse">Seifs tiek atvērts\u2026</div>
+        <div className="text-[#8B8D93] font-mono text-xs tracking-widest uppercase animate-pulse">Seifs tiek atvērts…</div>
       </div>
     );
   }
@@ -610,7 +610,7 @@ function EmergencyCardModal({ routine, setRoutine, onClose }) {
   }
 
   return (
-    <Modal title={"\uD83D\uDED1 Mana emocionālā avārijas karte"} onClose={onClose} wide>
+    <Modal title={"🛑 Mana emocionālā avārijas karte"} onClose={onClose} wide>
       {editing ? (
         <div>
           <TextArea value={text} onChange={(e) => setText(e.target.value)} className="min-h-[280px]" />
@@ -650,7 +650,7 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
       <Panel className="p-5 mb-6">
         <div className="flex items-center gap-2 mb-3">
           <Brain size={14} className="text-[#B8935F]" />
-          <Eyebrow>{"\uD83E\uDDE0 Šodienas mindset"}</Eyebrow>
+          <Eyebrow>{"🧠 Šodienas mindset"}</Eyebrow>
         </div>
         <div className="text-sm text-[#C9C7C0] leading-relaxed space-y-1 mb-4">
           <p>Tavs plāns ir aktīvs.</p>
@@ -660,12 +660,12 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
           <p className="text-[#EDEAE3] font-serif text-base mt-3">Tavs vienīgais uzdevums: <span className="text-[#B8935F]">IEVĒROT PLĀNU.</span></p>
         </div>
         <Btn variant={morningDoneToday ? "ghost" : "primary"} onClick={completeMorning} disabled={morningDoneToday}>
-          {morningDoneToday ? "\u2713 Šodien atzīmēts" : "\u2713 Šodien mans uzdevums ir: IEVĒROT PLĀNU"}
+          {morningDoneToday ? "✓ Šodien atzīmēts" : "✓ Šodien mans uzdevums ir: IEVĒROT PLĀNU"}
         </Btn>
       </Panel>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <Stat label={"\uD83D\uDD25 Disciplīnas sērija"} value={`${streak} d.`} accent />
+        <Stat label={"🔥 Disciplīnas sērija"} value={`${streak} d.`} accent />
         <Stat label="Nākamā pārskata diena" value={fmtDate(lock.nextReview)} small />
         <Stat label="Aktīvas pirkšanas pauzes" value={activeCooldowns} />
         <Stat label="Novietotas idejas" value={parking.length} />
@@ -675,7 +675,7 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
         <Panel className="p-4 mb-6 border-[#B8935F]/30">
           <div className="flex items-center gap-2 mb-1.5">
             <Library size={13} className="text-[#B8935F]" />
-            <Eyebrow>{"\uD83D\uDCD6 Nesenā mācība"}</Eyebrow>
+            <Eyebrow>{"📖 Nesenā mācība"}</Eyebrow>
           </div>
           <p className="text-sm text-[#C9C7C0]">{recentLesson.lesson || (recentLesson.story || "").slice(0, 140)}</p>
         </Panel>
@@ -685,7 +685,7 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
         <Panel className="p-4 border-[#7A4638]/50 hover:border-[#7A4638] transition-colors flex items-center gap-3">
           <Siren size={16} className="text-[#C98369] shrink-0" />
           <div>
-            <div className="text-sm text-[#C9C7C0]">{"\uD83D\uDED1 Mana emocionālā avārijas karte"}</div>
+            <div className="text-sm text-[#C9C7C0]">{"🛑 Mana emocionālā avārijas karte"}</div>
             <div className="text-xs text-[#8B8D93]">Atver, ja jūties emocionālā stāvoklī</div>
           </div>
         </Panel>
@@ -700,7 +700,7 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
           <div className="space-y-3">
             {pinned.map((e) => (
               <div key={e.id} className="text-sm">
-                <div className="text-[#C9C7C0] italic">"{(e.story || "").slice(0, 160)}{(e.story || "").length > 160 ? "\u2026" : ""}"</div>
+                <div className="text-[#C9C7C0] italic">"{(e.story || "").slice(0, 160)}{(e.story || "").length > 160 ? "…" : ""}"</div>
                 {e.lesson && <div className="text-xs text-[#B8935F] mt-1 font-mono">Mācība: {e.lesson}</div>}
               </div>
             ))}
@@ -711,14 +711,14 @@ function Dashboard({ core, lock, dayCurrent, daysRemaining, pct, message, review
         <>
           <div className="flex items-center gap-2 mb-1">
             <Lock size={14} className="text-[#B8935F]" />
-            <Eyebrow>{"\uD83D\uDD12 Portfelis ir bloķēts"}</Eyebrow>
+            <Eyebrow>{"🔒 Portfelis ir bloķēts"}</Eyebrow>
           </div>
           <SectionTitle>{reviewReady ? "Bloķēšanas periods pabeigts" : "Tavs plāns ir aktīvs"}</SectionTitle>
 
-          <VaultDial pct={pct} dayLabel={`${Math.min(dayCurrent, lock.durationDays)}`} subLabel={`Diena \u00b7 no ${lock.durationDays}`} />
+          <VaultDial pct={pct} dayLabel={`${Math.min(dayCurrent, lock.durationDays)}`} subLabel={`Diena · no ${lock.durationDays}`} />
 
           <p className="text-center font-serif text-lg text-[#C9C7C0] italic mt-6 mb-8">
-            {reviewReady ? "Tagad ir laiks pārskatīt \u2014 nevis reaģēt." : `\u201c${message}\u201d`}
+            {reviewReady ? "Tagad ir laiks pārskatīt — nevis reaģēt." : `“${message}”`}
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
@@ -826,7 +826,7 @@ function PortfolioView({ portfolio, setPortfolio, locked, prefill, clearPrefill 
                 {locked && <Lock size={12} className="text-[#5A5D64]" />}
               </div>
               <div className="text-xs text-[#8B8D93] mt-1 font-mono">
-                {c.amount || "\u2014"} @ {c.avgEntry || "\u2014"} \u00b7 mērķis {c.targetAllocation || "\u2014"}%
+                {c.amount || "—"} @ {c.avgEntry || "—"} · mērķis {c.targetAllocation || "—"}%
               </div>
             </div>
           </Panel>
@@ -834,7 +834,7 @@ function PortfolioView({ portfolio, setPortfolio, locked, prefill, clearPrefill 
       </div>
 
       {openCoin && (
-        <Modal title={`${openCoin.name} \u00b7 ${openCoin.ticker}`} onClose={() => setOpenCoin(null)} wide>
+        <Modal title={`${openCoin.name} · ${openCoin.ticker}`} onClose={() => setOpenCoin(null)} wide>
           <CoinDetail coin={openCoin} locked={locked} onEdit={() => { setEditing(openCoin); setOpenCoin(null); }} onDelete={() => remove(openCoin.id)} />
         </Modal>
       )}
@@ -852,19 +852,19 @@ function CoinDetail({ coin, locked, onEdit, onDelete }) {
   return (
     <div className="space-y-5 text-sm">
       <div className="grid grid-cols-2 gap-3 text-xs font-mono text-[#8B8D93]">
-        <div>Turētais daudzums <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.amount || "\u2014"}</div></div>
-        <div>Vidējā iepirkuma cena <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.avgEntry || "\u2014"}</div></div>
-        <div>Kopā ieguldīts <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.totalInvested || "\u2014"}</div></div>
+        <div>Turētais daudzums <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.amount || "—"}</div></div>
+        <div>Vidējā iepirkuma cena <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.avgEntry || "—"}</div></div>
+        <div>Kopā ieguldīts <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.totalInvested || "—"}</div></div>
         <div>Iegādes datums <div className="text-[#EDEAE3] text-sm mt-0.5">{fmtDate(coin.purchaseDate)}</div></div>
-        <div>Mērķa sadalījums <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.targetAllocation || "\u2014"}%</div></div>
+        <div>Mērķa sadalījums <div className="text-[#EDEAE3] text-sm mt-0.5">{coin.targetAllocation || "—"}%</div></div>
       </div>
       <div>
         <Eyebrow>Kāpēc es to nopirku</Eyebrow>
-        <p className="text-[#C9C7C0] whitespace-pre-wrap">{coin.thesis || "\u2014"}</p>
+        <p className="text-[#C9C7C0] whitespace-pre-wrap">{coin.thesis || "—"}</p>
       </div>
       <div>
         <Eyebrow>Kas anulētu manu tēzi</Eyebrow>
-        <p className="text-[#C9C7C0] whitespace-pre-wrap">{coin.invalidation || "\u2014"}</p>
+        <p className="text-[#C9C7C0] whitespace-pre-wrap">{coin.invalidation || "—"}</p>
       </div>
       <div>
         <Eyebrow>Kas NAV iemesls pārdot</Eyebrow>
@@ -878,7 +878,7 @@ function CoinDetail({ coin, locked, onEdit, onDelete }) {
         <Eyebrow>Peļņas fiksācijas plāns</Eyebrow>
         {coin.takeProfitLevels?.length ? (
           <ul className="text-[#C9C7C0] space-y-1">
-            {coin.takeProfitLevels.map((l, i) => <li key={i} className="font-mono text-sm">{l.multiple}x \u2192 pārdot {l.pct}%</li>)}
+            {coin.takeProfitLevels.map((l, i) => <li key={i} className="font-mono text-sm">{l.multiple}x → pārdot {l.pct}%</li>)}
           </ul>
         ) : <p className="text-[#8B8D93]">Nav noteikti līmeņi.</p>}
       </div>
@@ -927,7 +927,7 @@ function CoinForm({ coin, onSave, onCancel }) {
         <div className="flex flex-wrap gap-1.5 mb-2">
           {(c.takeProfitLevels || []).map((l, i) => (
             <span key={i} className="text-xs px-2 py-1 rounded border border-[#2C2F36] text-[#C9C7C0] flex items-center gap-1.5">
-              {l.multiple}x \u2192 pārdot {l.pct}%
+              {l.multiple}x → pārdot {l.pct}%
               <button onClick={() => removeLevel(i)} className="text-[#8B8D93] hover:text-[#C98369]"><X size={11} /></button>
             </span>
           ))}
@@ -1018,7 +1018,7 @@ function LockModeView({ core, setCore, portfolio, setTab, experiences = [], addJ
               <div>
                 <div className="text-xs text-[#8B8D93] mb-1">Portfelis ({portfolio.length} pozīcijas)</div>
                 {portfolio.map((c) => (
-                  <div key={c.id} className="text-sm font-mono text-[#C9C7C0]">{c.ticker || c.name} \u2014 mērķis {c.targetAllocation || "\u2014"}%, tēze {c.thesis ? "\u2713 ir" : "\u2014 nav"}, peļņas fiksācija {c.takeProfitLevels?.length ? `\u2713 ${c.takeProfitLevels.length} līmeņi` : "\u2014 nav"}</div>
+                  <div key={c.id} className="text-sm font-mono text-[#C9C7C0]">{c.ticker || c.name} — mērķis {c.targetAllocation || "—"}%, tēze {c.thesis ? "✓ ir" : "— nav"}, peļņas fiksācija {c.takeProfitLevels?.length ? `✓ ${c.takeProfitLevels.length} līmeņi` : "— nav"}</div>
                 ))}
               </div>
               <Row label="Bloķēšanas ilgums" value={`${days} dienas`} />
@@ -1066,15 +1066,15 @@ function ParkingLot({ parking, setParking, locked, onPromote }) {
   return (
     <div>
       <div className="flex items-start justify-between gap-4 mb-6">
-        <SectionTitle sub="Kad kripto aktīvs piesaista tavu uzmanību, tas nonāk šeit, nevis izpētē. Ideja netiek noraidīta \u2014 tā tiek novietota stāvvietā.">
-          {"\uD83C\uDD7F\uFE0F Coina ideju stāvvieta"}
+        <SectionTitle sub="Kad kripto aktīvs piesaista tavu uzmanību, tas nonāk šeit, nevis izpētē. Ideja netiek noraidīta — tā tiek novietota stāvvietā.">
+          {"🅿️ Coina ideju stāvvieta"}
         </SectionTitle>
         <Btn onClick={() => setAdding(true)}><Plus size={14} className="inline mr-1 -mt-0.5" />Novietot kripto aktīvu</Btn>
       </div>
 
       {locked && (
         <div className="text-xs text-[#B8935F] font-mono uppercase tracking-wider mb-4 flex items-center gap-1.5">
-          <Lock size={11} /> Bloķēšana aktīva \u2014 novietot drīkst, pārcelt uz portfeli nedrīkst
+          <Lock size={11} /> Bloķēšana aktīva — novietot drīkst, pārcelt uz portfeli nedrīkst
         </div>
       )}
 
@@ -1088,10 +1088,10 @@ function ParkingLot({ parking, setParking, locked, onPromote }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="font-serif text-base">{c.name} <span className="text-[#8B8D93] text-sm font-mono">{c.ticker}</span></div>
-                  <div className="text-xs text-[#8B8D93] mt-1">{c.source && `no ${c.source} \u00b7 `}{c.reason}</div>
+                  <div className="text-xs text-[#8B8D93] mt-1">{c.source && `no ${c.source} · `}{c.reason}</div>
                   {c.notes && <div className="text-xs text-[#5A5D64] mt-1">{c.notes}</div>}
                   <div className="text-[10px] font-mono uppercase tracking-widest text-[#5A5D64] mt-2">
-                    Novietots pirms {parked} dien{parked === 1 ? "as" : "ām"} \u00b7 nepēti bloķēšanas režīma laikā
+                    Novietots pirms {parked} dien{parked === 1 ? "as" : "ām"} · nepēti bloķēšanas režīma laikā
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5 items-end shrink-0">
@@ -1154,7 +1154,7 @@ function ImpulseCheck({ onLog, setTab }) {
         <Eyebrow>Impulsu pārbaude</Eyebrow>
         {result === "no-action" ? (
           <>
-            <SectionTitle>{"\uD83D\uDD12 Šodien bez darbības"}</SectionTitle>
+            <SectionTitle>{"🔒 Šodien bez darbības"}</SectionTitle>
             <Panel className="p-6 text-sm text-[#C9C7C0]">
               Pieraksti šo domu un pārskati to rīt. Tas ir saglabāts tavā Lēmumu žurnālā.
             </Panel>
@@ -1163,7 +1163,7 @@ function ImpulseCheck({ onLog, setTab }) {
           <>
             <SectionTitle>Ierakstīts</SectionTitle>
             <Panel className="p-6 text-sm text-[#C9C7C0]">
-              Šķiet, ka tam varētu būt fundamentāls, nevis emocionāls pamats. Tas tik un tā ir saglabāts tavā žurnālā \u2014 ļauj tam nogulēt 24 stundas, pirms rīkojies, saskaņā ar taviem likumiem.
+              Šķiet, ka tam varētu būt fundamentāls, nevis emocionāls pamats. Tas tik un tā ir saglabāts tavā žurnālā — ļauj tam nogulēt 24 stundas, pirms rīkojies, saskaņā ar taviem likumiem.
             </Panel>
           </>
         )}
@@ -1234,7 +1234,7 @@ function ImpulseCheck({ onLog, setTab }) {
 
   return (
     <div>
-      <Eyebrow>Impulsu pārbaude \u00b7 solis {step + 1} no {steps.length}</Eyebrow>
+      <Eyebrow>Impulsu pārbaude · solis {step + 1} no {steps.length}</Eyebrow>
       <SectionTitle>{s.q}</SectionTitle>
       {s.render()}
       {step > 0 && <button onClick={() => setStep(step - 1)} className="text-xs text-[#5A5D64] mt-6 hover:text-[#8B8D93]">Atpakaļ</button>}
@@ -1268,7 +1268,7 @@ function DecisionJournal({ journal, emergencyReviews = [] }) {
   return (
     <div>
       <Eyebrow>Lēmumu žurnāls</Eyebrow>
-      <SectionTitle sub="Katrs impulss, doma vai kārdinājums \u2014 pierakstīts un pārskatāms.">Lēmumu žurnāls</SectionTitle>
+      <SectionTitle sub="Katrs impulss, doma vai kārdinājums — pierakstīts un pārskatāms.">Lēmumu žurnāls</SectionTitle>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <Stat label="Ieraksti kopā" value={total} />
@@ -1289,7 +1289,7 @@ function DecisionJournal({ journal, emergencyReviews = [] }) {
               </span>
             </div>
             <div className="mt-1.5 text-[#C9C7C0]">
-              {j.wantedTo && <>{j.wantedTo} {j.coin && `\u00b7 ${j.coin}`} \u2014 </>}{j.why || j.emotion}
+              {j.wantedTo && <>{j.wantedTo} {j.coin && `· ${j.coin}`} — </>}{j.why || j.emotion}
             </div>
           </Panel>
         ))}
@@ -1427,7 +1427,7 @@ function ReviewDay({ core, setCore, portfolio, parking, journal, cooldowns = [],
           <Eyebrow>Pirkšanas idejas, kas gaida galīgo lēmumu</Eyebrow>
           <div className="space-y-2 mt-2">
             {cooldowns.filter((c) => c.duringLock && c.status === "pending" && Date.now() >= c.coolOffUntil).map((c) => (
-              <div key={c.id} className="text-sm text-[#C9C7C0]">{c.coin} <span className="text-xs text-[#8B8D93] font-mono">\u2014 pauze pabeigta, novietots bloķēšanas laikā</span></div>
+              <div key={c.id} className="text-sm text-[#C9C7C0]">{c.coin} <span className="text-xs text-[#8B8D93] font-mono">— pauze pabeigta, novietots bloķēšanas laikā</span></div>
             ))}
           </div>
           <Btn variant="ghost" className="mt-3" onClick={() => setTab("cooldown")}>Pārskatīt Pirkšanas pauzē</Btn>
@@ -1594,24 +1594,24 @@ function MemoryCheckBlock({ experiences, queryText, onResolved }) {
   }, []); // eslint-disable-line
 
   if (matches.length === 0) {
-    // nothing relevant on file \u2014 continue without gating
-    return <div className="text-center py-6 text-sm text-[#8B8D93]">Nav saistītas iepriekšējās pieredzes. Turpinām\u2026</div>;
+    // nothing relevant on file — continue without gating
+    return <div className="text-center py-6 text-sm text-[#8B8D93]">Nav saistītas iepriekšējās pieredzes. Turpinām…</div>;
   }
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
         <AlertTriangle size={15} className="text-[#B8935F]" />
-        <span className="font-serif text-lg">{"\u26A0\uFE0F Tu jau esi bijis šajā situācijā"}</span>
+        <span className="font-serif text-lg">{"⚠️ Tu jau esi bijis šajā situācijā"}</span>
       </div>
       <div className="space-y-3 mb-5">
         {matches.map((e) => (
           <Panel key={e.id} className="p-4">
-            <div className="text-xs font-mono text-[#8B8D93] mb-1">{fmtDate(e.date)} \u00b7 {e.type}</div>
-            <div className="text-sm text-[#C9C7C0] mb-2 whitespace-pre-wrap">{(e.story || "").slice(0, 220)}{(e.story || "").length > 220 ? "\u2026" : ""}</div>
+            <div className="text-xs font-mono text-[#8B8D93] mb-1">{fmtDate(e.date)} · {e.type}</div>
+            <div className="text-sm text-[#C9C7C0] mb-2 whitespace-pre-wrap">{(e.story || "").slice(0, 220)}{(e.story || "").length > 220 ? "…" : ""}</div>
             {e.lesson && (
               <div className="text-xs px-2.5 py-1.5 rounded border border-[#B8935F]/40 text-[#B8935F] inline-block">
-                {"\uD83D\uDCA1 Mana mācība:"} {e.lesson}
+                {"💡 Mana mācība:"} {e.lesson}
               </div>
             )}
           </Panel>
@@ -1665,7 +1665,7 @@ function RecoveryTrapCheck({ onResolved }) {
         <Panel className="p-4 mb-4 border-[#7A4638]/50">
           <div className="flex items-center gap-2 mb-1.5">
             <AlertTriangle size={14} className="text-[#C98369]" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[#C98369]">{"\u26A0\uFE0F Pagātnes enkura brīdinājums"}</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-[#C98369]">{"⚠️ Pagātnes enkura brīdinājums"}</span>
           </div>
           <p className="text-sm text-[#C9C7C0]">Tu šobrīd, iespējams, mēģini labot pagātni, nevis pieņemt labāko lēmumu šodien.</p>
         </Panel>
@@ -1683,7 +1683,7 @@ function RecoveryTrapCheck({ onResolved }) {
   if (q2 !== "Jā") {
     return (
       <div className="text-center py-4">
-        <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"\uD83D\uDD12 Šodien bez darbības"}</div>
+        <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"🔒 Šodien bez darbības"}</div>
         <p className="text-sm text-[#C9C7C0] mb-5">Ieteicams 24 stundu atdzišanas periods, pirms turpini.</p>
         <Btn onClick={() => onResolved({ chasing: true, forcedNoAction: true })}>Saprotu</Btn>
       </div>
@@ -1692,7 +1692,7 @@ function RecoveryTrapCheck({ onResolved }) {
 
   return (
     <div className="text-center py-4">
-      <p className="text-sm text-[#C9C7C0] mb-5">Labi \u2014 tu apstiprināji, ka šis lēmums būtu tas pats arī bez pagātnes maksimuma. Turpini tālāk.</p>
+      <p className="text-sm text-[#C9C7C0] mb-5">Labi — tu apstiprināji, ka šis lēmums būtu tas pats arī bez pagātnes maksimuma. Turpini tālāk.</p>
       <Btn onClick={() => onResolved({ chasing: true, forcedNoAction: false })}>Turpināt</Btn>
     </div>
   );
@@ -1739,9 +1739,9 @@ function BuyingCooldownView({ cooldowns, setCooldowns, portfolio, parking, setPa
       status: "pending", extensions: 0, whatChangedIfNo: "", followUp: null,
     };
     setCooldowns((c) => [record, ...c]);
-    addJournalEntry({ type: "cooldown", coin: form.coin, wantedTo: `Pirkt \u00b7 ${form.buyType}`, why: form.trigger || form.why, resolution: "cooling-started" });
+    addJournalEntry({ type: "cooldown", coin: form.coin, wantedTo: `Pirkt · ${form.buyType}`, why: form.trigger || form.why, resolution: "cooling-started" });
     if (duringLock) {
-      setParking((p) => [{ id: uid(), dateDiscovered: todayISO(), name: form.coin, ticker: form.coin, source: form.source, reason: form.why, notes: "Automātiski novietots \u2014 bloķēšana aktīva, galīgais lēmums Pārskata dienā" }, ...p]);
+      setParking((p) => [{ id: uid(), dateDiscovered: todayISO(), name: form.coin, ticker: form.coin, source: form.source, reason: form.why, notes: "Automātiski novietots — bloķēšana aktīva, galīgais lēmums Pārskata dienā" }, ...p]);
     }
     setForm(emptyCooldownForm());
     setPendingMemory(null);
@@ -1768,8 +1768,8 @@ function BuyingCooldownView({ cooldowns, setCooldowns, portfolio, parking, setPa
   return (
     <div>
       <Eyebrow>Obligāti pirms jebkura pirkuma</Eyebrow>
-      <SectionTitle sub="Jauna kripto aktīva pirkšana, pievienošana esošai pozīcijai vai rotācija \u2014 viss sākas šeit. Nekas netiek apstiprināts tajā pašā dienā.">
-        {"\u23F3 Pirkšanas pauze"}
+      <SectionTitle sub="Jauna kripto aktīva pirkšana, pievienošana esošai pozīcijai vai rotācija — viss sākas šeit. Nekas netiek apstiprināts tajā pašā dienā.">
+        {"⏳ Pirkšanas pauze"}
       </SectionTitle>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -1779,7 +1779,7 @@ function BuyingCooldownView({ cooldowns, setCooldowns, portfolio, parking, setPa
         <Stat label="Novēršanas rādītājs" value={`${avoidanceRate}%`} accent />
       </div>
       {topTrigger && (
-        <div className="text-xs text-[#8B8D93] mb-6 font-mono">Vidējais FOMO {avgFomo}/10 \u00b7 biežākais izraisītājs: {topTrigger[0]} ({topTrigger[1]})</div>
+        <div className="text-xs text-[#8B8D93] mb-6 font-mono">Vidējais FOMO {avgFomo}/10 · biežākais izraisītājs: {topTrigger[0]} ({topTrigger[1]})</div>
       )}
 
       <Panel className="p-5 mb-8">
@@ -1801,10 +1801,10 @@ function BuyingCooldownView({ cooldowns, setCooldowns, portfolio, parking, setPa
             <Field label="Kur tu to atklāji?"><TextInput value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} /></Field>
             <Field label="Kas tieši šodien tevi rosināja to pirkt?"><TextArea value={form.trigger} onChange={(e) => setForm({ ...form, trigger: e.target.value })} /></Field>
             <div className="grid sm:grid-cols-2 gap-x-4">
-              <Field label={`Pārliecība (1\u201310): ${form.confidence}`}>
+              <Field label={`Pārliecība (1–10): ${form.confidence}`}>
                 <input type="range" min="1" max="10" value={form.confidence} onChange={(e) => setForm({ ...form, confidence: e.target.value })} className="w-full accent-[#B8935F]" />
               </Field>
-              <Field label={`FOMO līmenis (1\u201310): ${form.fomo}`}>
+              <Field label={`FOMO līmenis (1–10): ${form.fomo}`}>
                 <input type="range" min="1" max="10" value={form.fomo} onChange={(e) => setForm({ ...form, fomo: e.target.value })} className="w-full accent-[#B8935F]" />
               </Field>
             </div>
@@ -1846,7 +1846,7 @@ function BuyingCooldownView({ cooldowns, setCooldowns, portfolio, parking, setPa
                   <span className="text-[#5A5D64] text-xs font-mono ml-2">{fmtDate(c.createdAt?.slice(0, 10))}</span>
                 </div>
                 <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded ${c.status === "avoided" ? "text-[#B8935F] border border-[#B8935F]/40" : "text-[#8B8D93] border border-[#2C2F36]"}`}>
-                  {c.status === "avoided" ? "Impulss novērsts \u2713" : "Gatavs"}
+                  {c.status === "avoided" ? "Impulss novērsts ✓" : "Gatavs"}
                 </span>
               </Panel>
             ))}
@@ -1906,20 +1906,20 @@ function CooldownCard({ record, lock, experiences, onUpdate, onLog, onReadyToBuy
       <div className="flex items-start justify-between gap-3 mb-1">
         <div>
           <div className="font-serif text-lg">{record.coin}</div>
-          <div className="text-xs text-[#8B8D93] font-mono">{record.buyType} \u00b7 pārliecība {record.confidence}/10 \u00b7 FOMO {record.fomo}/10</div>
+          <div className="text-xs text-[#8B8D93] font-mono">{record.buyType} · pārliecība {record.confidence}/10 · FOMO {record.fomo}/10</div>
         </div>
         {record.extensions > 0 && <span className="text-[10px] font-mono text-[#C98369] uppercase tracking-wider shrink-0">pagarināts {record.extensions}x</span>}
       </div>
 
       {phase === "waiting" && (
         <div className="mt-4 text-center py-4">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"\u23F3 Pirkšanas pauze aktīva"}</div>
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"⏳ Pirkšanas pauze aktīva"}</div>
           <div className="font-serif text-2xl mb-3">{fmtDuration(remaining)}</div>
           <p className="text-xs text-[#8B8D93] italic">"Tev nav jāizlemj tagad."</p>
           <p className="text-xs text-[#8B8D93] italic">"Ja tā ir laba ideja šodien, tā var būt laba ideja arī rīt."</p>
           <p className="text-xs text-[#8B8D93] italic">"Nepērc sveci. Ļauj idejai pārdzīvot nakti."</p>
           {record.duringLock && (
-            <div className="mt-3 text-[10px] font-mono uppercase tracking-widest text-[#5A5D64]">Automātiski novietots \u2014 bloķēšana aktīva</div>
+            <div className="mt-3 text-[10px] font-mono uppercase tracking-widest text-[#5A5D64]">Automātiski novietots — bloķēšana aktīva</div>
           )}
         </div>
       )}
@@ -1927,7 +1927,7 @@ function CooldownCard({ record, lock, experiences, onUpdate, onLog, onReadyToBuy
       {phase === "lockedNewCoin" && (
         <div className="mt-4">
           <Panel className="p-4 text-sm text-[#8B8D93]">
-            Pauze ir beigusies, taču seifs ir bloķēts un šis ir jauns kripto aktīvs. Tas ir ierakstīts Coina ideju stāvvietā \u2014 galīgais lēmums tiek pieņemts Pārskata dienā.
+            Pauze ir beigusies, taču seifs ir bloķēts un šis ir jauns kripto aktīvs. Tas ir ierakstīts Coina ideju stāvvietā — galīgais lēmums tiek pieņemts Pārskata dienā.
           </Panel>
         </div>
       )}
@@ -1946,7 +1946,7 @@ function CooldownCard({ record, lock, experiences, onUpdate, onLog, onReadyToBuy
         <div className="mt-4">
           <Field label="Kas mainījās? (nav obligāti)"><TextArea value={whatChanged} onChange={(e) => setWhatChanged(e.target.value)} /></Field>
           <div className="flex gap-2">
-            <Btn onClick={markAvoided}>{"Atzīmēt impulsu kā novērstu \u2713"}</Btn>
+            <Btn onClick={markAvoided}>{"Atzīmēt impulsu kā novērstu ✓"}</Btn>
             <Btn variant="ghost" onClick={() => setShowYesNo(null)}>Atpakaļ</Btn>
           </div>
         </div>
@@ -1965,7 +1965,7 @@ function CooldownCard({ record, lock, experiences, onUpdate, onLog, onReadyToBuy
 
       {phase === "ready" && (
         <div className="mt-4">
-          <Panel className="p-4 text-sm text-[#C9C7C0] mb-3">Atzīmēts kā gatavs. Šis joprojām ir tavs lēmums \u2014 nekas nenopērkas pats.</Panel>
+          <Panel className="p-4 text-sm text-[#C9C7C0] mb-3">Atzīmēts kā gatavs. Šis joprojām ir tavs lēmums — nekas nenopērkas pats.</Panel>
           <Btn variant="ghost" onClick={() => onReadyToBuy({ name: record.coin, ticker: record.coin })}>Pievienot portfelim</Btn>
         </div>
       )}
@@ -2020,8 +2020,8 @@ function ExperienceLibrary({ experiences, setExperiences }) {
   return (
     <div>
       <div className="flex items-start justify-between gap-4 mb-6">
-        <SectionTitle sub="Tava reālā kripto vēsture, tavos pašos vārdos. Tavas iepriekšējās kļūdas ir dārgas mācības \u2014 nemaksā par vienu un to pašu mācību divreiz.">
-          {"\uD83D\uDCD6 Mana pieredze"}
+        <SectionTitle sub="Tava reālā kripto vēsture, tavos pašos vārdos. Tavas iepriekšējās kļūdas ir dārgas mācības — nemaksā par vienu un to pašu mācību divreiz.">
+          {"📖 Mana pieredze"}
         </SectionTitle>
         <Btn onClick={() => setEditing(emptyExperience())}><Plus size={14} className="inline mr-1 -mt-0.5" />Pievienot pieredzi</Btn>
       </div>
@@ -2034,7 +2034,7 @@ function ExperienceLibrary({ experiences, setExperiences }) {
       <div className="flex flex-col sm:flex-row gap-2 mb-6">
         <div className="relative flex-1">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5A5D64]" />
-          <TextInput className="pl-9" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Meklēt kripto aktīvu, atslēgvārdu, mācību\u2026" />
+          <TextInput className="pl-9" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Meklēt kripto aktīvu, atslēgvārdu, mācību…" />
         </div>
         <Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="sm:w-56">
           <option value="">Visi veidi</option>
@@ -2052,7 +2052,7 @@ function ExperienceLibrary({ experiences, setExperiences }) {
                 <div className="font-serif text-base leading-snug">{e.title || "Bez nosaukuma"}</div>
                 {e.pinned && <Star size={13} className="text-[#B8935F] shrink-0 mt-0.5" />}
               </div>
-              <div className="text-xs text-[#8B8D93] mt-1 font-mono">{fmtDate(e.date)} \u00b7 {e.type}{e.coins ? ` \u00b7 ${e.coins}` : ""}</div>
+              <div className="text-xs text-[#8B8D93] mt-1 font-mono">{fmtDate(e.date)} · {e.type}{e.coins ? ` · ${e.coins}` : ""}</div>
               {e.lesson && <div className="text-xs text-[#B8935F] mt-2 line-clamp-2">{e.lesson}</div>}
             </Panel>
           ))}
@@ -2064,7 +2064,7 @@ function ExperienceLibrary({ experiences, setExperiences }) {
               <div className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-[#B8935F]" />
               <div className="text-xs font-mono text-[#8B8D93]">{fmtDate(e.date)}</div>
               <div className="font-serif text-lg mt-0.5">{e.title || "Bez nosaukuma"} {e.pinned && <Star size={12} className="inline text-[#B8935F] -mt-1" />}</div>
-              <div className="text-xs text-[#5A5D64]">{e.type}{e.coins ? ` \u00b7 ${e.coins}` : ""}</div>
+              <div className="text-xs text-[#5A5D64]">{e.type}{e.coins ? ` · ${e.coins}` : ""}</div>
             </div>
           ))}
         </div>
@@ -2095,10 +2095,10 @@ function ExperienceDetail({ exp, onEdit, onDelete, onTogglePin }) {
   return (
     <div className="space-y-5 text-sm">
       <div className="flex flex-wrap gap-3 text-xs font-mono text-[#8B8D93]">
-        <span>{fmtDate(exp.date)}</span><span>\u00b7</span><span>{exp.type}</span>
-        {exp.coins && <><span>\u00b7</span><span>{exp.coins}</span></>}
-        {exp.moneyLost && <><span>\u00b7</span><span className="text-[#C98369]">zaudēts {exp.moneyLost}</span></>}
-        {exp.moneyGained && <><span>\u00b7</span><span className="text-[#8FA88F]">iegūts {exp.moneyGained}</span></>}
+        <span>{fmtDate(exp.date)}</span><span>·</span><span>{exp.type}</span>
+        {exp.coins && <><span>·</span><span>{exp.coins}</span></>}
+        {exp.moneyLost && <><span>·</span><span className="text-[#C98369]">zaudēts {exp.moneyLost}</span></>}
+        {exp.moneyGained && <><span>·</span><span className="text-[#8FA88F]">iegūts {exp.moneyGained}</span></>}
       </div>
       {(exp.situationType?.length > 0 || exp.emotionalState?.length > 0) && (
         <div className="flex flex-wrap gap-1.5">
@@ -2108,7 +2108,7 @@ function ExperienceDetail({ exp, onEdit, onDelete, onTogglePin }) {
       )}
       <div>
         <Eyebrow>Kas notika</Eyebrow>
-        <p className="text-[#C9C7C0] whitespace-pre-wrap">{exp.story || "\u2014"}</p>
+        <p className="text-[#C9C7C0] whitespace-pre-wrap">{exp.story || "—"}</p>
       </div>
       {guided.length > 0 && (
         <div className="space-y-3">
@@ -2122,7 +2122,7 @@ function ExperienceDetail({ exp, onEdit, onDelete, onTogglePin }) {
       )}
       {exp.lesson && (
         <Panel className="p-4 border-[#B8935F]/40">
-          <Eyebrow>{"\uD83D\uDCA1 Mana mācība"}</Eyebrow>
+          <Eyebrow>{"💡 Mana mācība"}</Eyebrow>
           <p className="text-[#EDEAE3] font-serif text-base mt-1">{exp.lesson}</p>
         </Panel>
       )}
@@ -2181,7 +2181,7 @@ function ExperienceForm({ exp, onSave, onCancel }) {
         </div>
       </Field>
 
-      <Field label="Kas notika \u2014 raksti brīvi savos vārdos"><TextArea value={e.story} onChange={set("story")} className="min-h-[140px]" /></Field>
+      <Field label="Kas notika — raksti brīvi savos vārdos"><TextArea value={e.story} onChange={set("story")} className="min-h-[140px]" /></Field>
 
       <button type="button" onClick={() => setShowGuided((s) => !s)} className="text-xs text-[#8B8D93] hover:text-[#EDEAE3] font-mono uppercase tracking-wider mb-3 flex items-center gap-1">
         <ChevronDown size={13} className={showGuided ? "rotate-180" : ""} /> Papildu vadītie jautājumi
@@ -2250,7 +2250,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
 
   return (
     <div>
-      <Eyebrow>{"\u2693 Pagātnes enkurs"}</Eyebrow>
+      <Eyebrow>{"⚓ Pagātnes enkurs"}</Eyebrow>
       <SectionTitle sub="Tava iepriekšējā portfolio vērtība nedrīkst kontrolēt tavu šodienas lēmumu.">
         Pagātnes enkurs
       </SectionTitle>
@@ -2258,10 +2258,10 @@ function RecoveryAnchor({ recovery, setRecovery }) {
       <Panel className="p-5 mb-6 border-[#B8935F]/30">
         <div className="flex items-center gap-2 mb-2">
           <XCircle size={14} className="text-[#B8935F]" />
-          <Eyebrow>{"\uD83D\uDEAB \u201CKā būtu, ja...\u201D slazds"}</Eyebrow>
+          <Eyebrow>{"🚫 “Kā būtu, ja...” slazds"}</Eyebrow>
         </div>
         <p className="text-sm text-[#C9C7C0] mb-2">
-          "Ja es būtu turējis...", "Ja es nebūtu pārdevis...", "Ja es būtu nopircis vairāk..." \u2014 "Man tagad būtu \u20ac_____."
+          "Ja es būtu turējis...", "Ja es nebūtu pārdevis...", "Ja es būtu nopircis vairāk..." — "Man tagad būtu €_____."
         </p>
         <p className="text-sm text-[#B8935F] font-serif">Tā nav informācija nākamajam lēmumam. Tā ir pagātnes simulācija.</p>
       </Panel>
@@ -2281,7 +2281,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
           </div>
           {lossForm ? (
             <div>
-              <TextInput className="mb-2" placeholder="Summa, piem., \u20ac400" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <TextInput className="mb-2" placeholder="Summa, piem., €400" value={amount} onChange={(e) => setAmount(e.target.value)} />
               <TextInput className="mb-2" placeholder="Piezīme (nav obligāti)" value={note} onChange={(e) => setNote(e.target.value)} />
               <div className="flex gap-2"><Btn onClick={addLoss}>Saglabāt</Btn><Btn variant="ghost" onClick={() => setLossForm(false)}>Atcelt</Btn></div>
             </div>
@@ -2302,7 +2302,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
           </div>
           {gainForm ? (
             <div>
-              <TextInput className="mb-2" placeholder="Summa, piem., \u20ac400" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <TextInput className="mb-2" placeholder="Summa, piem., €400" value={amount} onChange={(e) => setAmount(e.target.value)} />
               <TextInput className="mb-2" placeholder="Piezīme (nav obligāti)" value={note} onChange={(e) => setNote(e.target.value)} />
               <div className="flex gap-2"><Btn onClick={addGain}>Saglabāt</Btn><Btn variant="ghost" onClick={() => setGainForm(false)}>Atcelt</Btn></div>
             </div>
@@ -2324,7 +2324,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
         {recovery.journal.map((e) => (
           <Panel key={e.id} className="p-4 text-sm">
             <div className="flex items-center justify-between mb-1">
-              <span className="font-mono text-xs text-[#8B8D93]">{fmtDate(e.date)} \u00b7 emocijas {e.emotionLevel}/10</span>
+              <span className="font-mono text-xs text-[#8B8D93]">{fmtDate(e.date)} · emocijas {e.emotionLevel}/10</span>
               <button onClick={() => removeEntry(e.id)} className="text-[#5A5D64] hover:text-[#C98369]"><Trash2 size={12} /></button>
             </div>
             <div className="text-[#C9C7C0]">{e.tryingToRecover}</div>
@@ -2340,7 +2340,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
           <Field label="Ko es mēģinu atgūt?"><TextArea value={entryForm.tryingToRecover} onChange={(e) => setEntryForm({ ...entryForm, tryingToRecover: e.target.value })} /></Field>
           <Field label="Kādu darbību es jūtu vēlmi veikt?"><TextArea value={entryForm.actionFelt} onChange={(e) => setEntryForm({ ...entryForm, actionFelt: e.target.value })} /></Field>
           <Field label="Kāpēc es jūtu steigu?"><TextArea value={entryForm.whyUrgency} onChange={(e) => setEntryForm({ ...entryForm, whyUrgency: e.target.value })} /></Field>
-          <Field label={`Emociju līmenis (1\u201310): ${entryForm.emotionLevel}`}>
+          <Field label={`Emociju līmenis (1–10): ${entryForm.emotionLevel}`}>
             <input type="range" min="1" max="10" value={entryForm.emotionLevel} onChange={(e) => setEntryForm({ ...entryForm, emotionLevel: e.target.value })} className="w-full accent-[#B8935F]" />
           </Field>
           <Panel className="p-3 mb-4 text-xs text-[#8B8D93] italic">Vai šis lēmums būtu loģisks arī tad, ja tu nekad nebūtu zaudējis šo naudu?</Panel>
@@ -2358,7 +2358,7 @@ function RecoveryAnchor({ recovery, setRecovery }) {
 
 function ResetToTodayModal({ onClose }) {
   return (
-    <Modal title={"\uD83D\uDD04 Atgriezties šodienā"} onClose={onClose} wide>
+    <Modal title={"🔄 Atgriezties šodienā"} onClose={onClose} wide>
       <div className="grid grid-cols-3 gap-2 mb-5 text-center">
         <div className="p-3 rounded-md border border-[#2C2F36]">
           <div className="text-[10px] font-mono uppercase tracking-widest text-[#5A5D64] mb-1">Pagātne</div>
@@ -2408,13 +2408,13 @@ function DisciplineRoutine({ routine, setRoutine, portfolio, experiences, journa
 
   return (
     <div>
-      <Eyebrow>{"\uD83E\uDDE0 Mana disciplīnas rutīna"}</Eyebrow>
+      <Eyebrow>{"🧠 Mana disciplīnas rutīna"}</Eyebrow>
       <SectionTitle sub="Emocionālais es nedrīkst mainīt plānu, ko izveidoja mierīgais es.">
         Disciplīnas rutīna
       </SectionTitle>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <Stat label={"\uD83D\uDD25 Disciplīnas sērija"} value={`${streak} d.`} accent />
+        <Stat label={"🔥 Disciplīnas sērija"} value={`${streak} d.`} accent />
         <Stat label="Rīta atzīmes" value={routine.morningCheckins.length} />
         <Stat label="Vakara atzīmes" value={routine.eveningCheckins.length} />
         <Stat label="Novērsti impulsi" value={avoided} />
@@ -2455,7 +2455,7 @@ function MorningRoutine({ routine, setRoutine }) {
       <Panel className="p-5 mb-5">
         <Eyebrow>Rīta rutīnas saraksts</Eyebrow>
         <div className="space-y-2 mt-2">
-          {["Neatver X.", "Neatver DexScreener vai citus kripto aktīvu atklāšanas rīkus.", "Nepārbaudi portfeli uzreiz.", "Sāc dienu normāli.", "Ja jūti vēlmi pārbaudīt tirgu \u2014 vispirms atver Kripto Seifu."].map((s, i) => (
+          {["Neatver X.", "Neatver DexScreener vai citus kripto aktīvu atklāšanas rīkus.", "Nepārbaudi portfeli uzreiz.", "Sāc dienu normāli.", "Ja jūti vēlmi pārbaudīt tirgu — vispirms atver Kripto Seifu."].map((s, i) => (
             <div key={i} className="flex items-start gap-2.5 text-sm text-[#C9C7C0]">
               <span className="font-mono text-xs text-[#5A5D64] mt-0.5">{i + 1}.</span> {s}
             </div>
@@ -2464,7 +2464,7 @@ function MorningRoutine({ routine, setRoutine }) {
       </Panel>
       <Panel className="p-5 mb-5 border-[#B8935F]/30">
         <div className="text-sm text-[#C9C7C0] space-y-1.5">
-          <p>{"\uD83D\uDD12 Mans plāns ir aktīvs."}</p>
+          <p>{"🔒 Mans plāns ir aktīvs."}</p>
           <p>Man šodien nav jāpieņem impulsīvi investīciju lēmumi.</p>
           <p>Cenas kustība pati par sevi nemaina manu plānu.</p>
           <p>Es jau zināju, ka crypto tirgū būs kāpumi un kritumi.</p>
@@ -2472,7 +2472,7 @@ function MorningRoutine({ routine, setRoutine }) {
         </div>
       </Panel>
       <Btn variant={doneToday ? "ghost" : "primary"} onClick={complete} disabled={doneToday}>
-        {doneToday ? "\u2713 Šodien atzīmēts" : "\u2713 Šodien mans uzdevums ir: IEVĒROT PLĀNU"}
+        {doneToday ? "✓ Šodien atzīmēts" : "✓ Šodien mans uzdevums ir: IEVĒROT PLĀNU"}
       </Btn>
     </div>
   );
@@ -2510,7 +2510,7 @@ function CheckWindows({ routine, setRoutine }) {
         {routine.checkWindows.map((w) => (
           <Panel key={w.id} className="p-3 flex items-center gap-2">
             <TextInput type="time" value={w.start} onChange={(e) => updateWindow(w.id, { start: e.target.value })} />
-            <span className="text-[#5A5D64] text-xs">\u2014</span>
+            <span className="text-[#5A5D64] text-xs">—</span>
             <TextInput type="time" value={w.end} onChange={(e) => updateWindow(w.id, { end: e.target.value })} />
             <button onClick={() => removeWindow(w.id)} className="text-[#5A5D64] hover:text-[#C98369] shrink-0"><Trash2 size={14} /></button>
           </Panel>
@@ -2537,7 +2537,7 @@ function UrgeCheck({ addJournalEntry, setTab }) {
     return (
       <div>
         <Panel className="p-6 text-center mb-5">
-          <div className="font-serif text-lg mb-4">{"\u26A0\uFE0F Man gribas kaut ko pārbaudīt vai mainīt"}</div>
+          <div className="font-serif text-lg mb-4">{"⚠️ Man gribas kaut ko pārbaudīt vai mainīt"}</div>
           <p className="text-sm text-[#8B8D93] mb-4">Ko tu šobrīd ceri ieraudzīt vai panākt?</p>
           <div className="grid sm:grid-cols-2 gap-2">
             {URGE_REASONS.map((r) => (
@@ -2573,7 +2573,7 @@ function UrgeCheck({ addJournalEntry, setTab }) {
         </Panel>
       ) : (
         <Panel className="p-6 text-center mb-5">
-          <p className="text-sm text-[#C9C7C0]">Ja tā ir patiešām fundamentāla informācija, izmanto Pirkšanas pauzi vai Ārkārtas pārskatu \u2014 nevis tūlītēju rīcību.</p>
+          <p className="text-sm text-[#C9C7C0]">Ja tā ir patiešām fundamentāla informācija, izmanto Pirkšanas pauzi vai Ārkārtas pārskatu — nevis tūlītēju rīcību.</p>
         </Panel>
       )}
       <Btn variant="ghost" onClick={reset}>Jauna pārbaude</Btn>
@@ -2617,12 +2617,12 @@ function DropProtocol({ routine, setRoutine, portfolio, addJournalEntry }) {
       <div>
         <Panel className="p-5 mb-5 border-[#7A4638]/50 text-center">
           <div className="text-[10px] font-mono uppercase tracking-widest text-[#C98369] mb-1">STOP</div>
-          <div className="font-serif text-lg">{running.label || `Kritums \u2265 ${running.thresholdPct}%`}</div>
+          <div className="font-serif text-lg">{running.label || `Kritums ≥ ${running.thresholdPct}%`}</div>
         </Panel>
         {portfolio.length > 0 && (
           <Field label="Skarto kripto aktīvu">
             <Select value={coinId} onChange={(e) => setCoinId(e.target.value)}>
-              <option value="">\u2014</option>
+              <option value="">—</option>
               {portfolio.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.ticker})</option>)}
             </Select>
           </Field>
@@ -2638,13 +2638,13 @@ function DropProtocol({ routine, setRoutine, portfolio, addJournalEntry }) {
         {allAnswered && (
           noFundamental ? (
             <Panel className="p-5 text-center border-[#B8935F]/40">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"\uD83D\uDD12 Šobrīd neveic nekādu darbību"}</div>
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[#B8935F] mb-2">{"🔒 Šobrīd neveic nekādu darbību"}</div>
               <p className="text-sm text-[#C9C7C0] mb-4">Atgriezies pie šī jautājuma pēc {running.waitingHours} stundu atdzišanas perioda.</p>
               <Btn variant="ghost" onClick={() => { addJournalEntry({ type: "drop-protocol", coin: affectedCoin?.name || "", wantedTo: "Pārdot", why: "Tirgus kritums", resolution: "no-action" }); setRunning(null); setAnswers({}); }}>Saprotu</Btn>
             </Panel>
           ) : (
             <Panel className="p-5 text-center">
-              <p className="text-sm text-[#C9C7C0] mb-4">{running.emergencyAllowed ? "Ja tas ir fundamentāli, izmanto Ārkārtas pārskatu \u2014 nevis tūlītēju darbību." : "Šim slieksnim Ārkārtas pārskats nav atļauts \u2014 pagaidi līdz Pārskata dienai."}</p>
+              <p className="text-sm text-[#C9C7C0] mb-4">{running.emergencyAllowed ? "Ja tas ir fundamentāli, izmanto Ārkārtas pārskatu — nevis tūlītēju darbību." : "Šim slieksnim Ārkārtas pārskats nav atļauts — pagaidi līdz Pārskata dienai."}</p>
               <Btn variant="ghost" onClick={() => { setRunning(null); setAnswers({}); }}>Aizvērt</Btn>
             </Panel>
           )
@@ -2655,14 +2655,14 @@ function DropProtocol({ routine, setRoutine, portfolio, addJournalEntry }) {
 
   return (
     <div>
-      <Eyebrow>{"\uD83D\uDD34 Ko darīt, kad tirgus krīt"}</Eyebrow>
-      <p className="text-sm text-[#8B8D93] mb-4">Definē savus sliekšņus \u2014 sistēma neizmanto universālus procentus.</p>
+      <Eyebrow>{"🔴 Ko darīt, kad tirgus krīt"}</Eyebrow>
+      <p className="text-sm text-[#8B8D93] mb-4">Definē savus sliekšņus — sistēma neizmanto universālus procentus.</p>
       <div className="space-y-2 mb-4">
         {routine.dropThresholds.map((t) => (
           <Panel key={t.id} className="p-4 flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm text-[#EDEAE3]">{t.label || `Kritums \u2265 ${t.thresholdPct}%`}</div>
-              <div className="text-xs text-[#8B8D93] font-mono">gaidīšana {t.waitingHours} st \u00b7 {t.emergencyAllowed ? "Ārkārtas pārskats atļauts" : "Ārkārtas pārskats nav atļauts"}</div>
+              <div className="text-sm text-[#EDEAE3]">{t.label || `Kritums ≥ ${t.thresholdPct}%`}</div>
+              <div className="text-xs text-[#8B8D93] font-mono">gaidīšana {t.waitingHours} st · {t.emergencyAllowed ? "Ārkārtas pārskats atļauts" : "Ārkārtas pārskats nav atļauts"}</div>
             </div>
             <div className="flex gap-2 shrink-0">
               <Btn variant="ghost" onClick={() => setRunning(t)}>STOP</Btn>
@@ -2701,14 +2701,14 @@ function PumpProtocol({ portfolio, addJournalEntry, setTab }) {
 
   return (
     <div>
-      <Eyebrow>{"\uD83D\uDFE2 Ko darīt, kad tirgus strauji aug"}</Eyebrow>
+      <Eyebrow>{"🟢 Ko darīt, kad tirgus strauji aug"}</Eyebrow>
       <Panel className="p-4 mb-5 border-[#B8935F]/30">
         <p className="text-sm text-[#C9C7C0] font-serif">Neizdomā jaunu plānu eiforijā.</p>
       </Panel>
       {portfolio.length > 0 && (
         <Field label="Kurš kripto aktīvs aug?">
           <Select value={coinId} onChange={(e) => { setCoinId(e.target.value); setWantsChange(null); }}>
-            <option value="">\u2014</option>
+            <option value="">—</option>
             {portfolio.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.ticker})</option>)}
           </Select>
         </Field>
@@ -2718,7 +2718,7 @@ function PumpProtocol({ portfolio, addJournalEntry, setTab }) {
           <Eyebrow>Tavs iepriekš noteiktais peļņas fiksācijas plāns</Eyebrow>
           {coin.takeProfitLevels?.length ? (
             <ul className="text-[#C9C7C0] space-y-1 mt-2">
-              {coin.takeProfitLevels.map((l, i) => <li key={i} className="font-mono text-sm">{l.multiple}x \u2192 pārdot {l.pct}%</li>)}
+              {coin.takeProfitLevels.map((l, i) => <li key={i} className="font-mono text-sm">{l.multiple}x → pārdot {l.pct}%</li>)}
             </ul>
           ) : <p className="text-sm text-[#8B8D93] mt-2">Nav noteiktu līmeņu.</p>}
         </Panel>
@@ -2766,7 +2766,7 @@ function EveningCheckin({ routine, setRoutine }) {
         <Panel className="p-6 text-center">
           <Eyebrow>Disciplīnas rādītājs šodien</Eyebrow>
           <div className="font-serif text-2xl mt-2 text-[#B8935F]">{today?.followedPlan === "JĀ" ? "Plāns ievērots" : "Plāns nebija ievērots"}</div>
-          <p className="text-xs text-[#5A5D64] mt-2">Šis rādītājs nav balstīts uz peļņu vai zaudējumu \u2014 tikai uz to, vai tu ievēroji savu procesu.</p>
+          <p className="text-xs text-[#5A5D64] mt-2">Šis rādītājs nav balstīts uz peļņu vai zaudējumu — tikai uz to, vai tu ievēroji savu procesu.</p>
         </Panel>
       </div>
     );
@@ -2848,10 +2848,10 @@ function DigitalDiscipline({ core, setCore }) {
       <SectionTitle sub="Nosaki limitus vienreiz. Šī nav vēl viena informācijas panele, kas jāpārbauda kompulsīvi.">Ekrānlaiks un lietotņu disciplīna</SectionTitle>
 
       <Panel className="p-5 space-y-1">
-        <Field label="X \u2014 maksimums minūtēs dienā"><TextInput type="number" value={dl.x} onChange={set("x")} /></Field>
-        <Field label="Kripto izpēte \u2014 maksimums minūtēs dienā"><TextInput type="number" value={dl.research} onChange={set("research")} /></Field>
-        <Field label="Jaunu kripto aktīvu izpēte Bloķēšanas režīma laikā \u2014 minūtes"><TextInput type="number" value={dl.newCoin} onChange={set("newCoin")} /></Field>
-        <Field label="Piezīmes (piem., TradingView \u2014 tikai esošajam portfelim un iepriekš noteiktajam vērošanas sarakstam)">
+        <Field label="X — maksimums minūtēs dienā"><TextInput type="number" value={dl.x} onChange={set("x")} /></Field>
+        <Field label="Kripto izpēte — maksimums minūtēs dienā"><TextInput type="number" value={dl.research} onChange={set("research")} /></Field>
+        <Field label="Jaunu kripto aktīvu izpēte Bloķēšanas režīma laikā — minūtes"><TextInput type="number" value={dl.newCoin} onChange={set("newCoin")} /></Field>
+        <Field label="Piezīmes (piem., TradingView — tikai esošajam portfelim un iepriekš noteiktajam vērošanas sarakstam)">
           <TextArea value={dl.notes} onChange={set("notes")} placeholder="TradingView atļauts tikai esošajam portfelim un iepriekš noteiktajam vērošanas sarakstam" />
         </Field>
       </Panel>
@@ -2974,7 +2974,7 @@ function DailyCheckin({ checkins, setCheckins }) {
       <div>
         <Eyebrow>Ikdienas atzīme</Eyebrow>
         <SectionTitle>Šodienai pabeigts</SectionTitle>
-        <Panel className="p-6 text-sm text-[#C9C7C0]">Ierakstīts{already ? "" : " \u2014"} atgriezies rīt.</Panel>
+        <Panel className="p-6 text-sm text-[#C9C7C0]">Ierakstīts{already ? "" : " —"} atgriezies rīt.</Panel>
         <div className="mt-6">
           <Eyebrow>Nesenās</Eyebrow>
           <div className="space-y-1.5 mt-2">
@@ -2994,7 +2994,7 @@ function DailyCheckin({ checkins, setCheckins }) {
 
   return (
     <div>
-      <Eyebrow>Ikdienas atzīme \u00b7 30 sekundes</Eyebrow>
+      <Eyebrow>Ikdienas atzīme · 30 sekundes</Eyebrow>
       <SectionTitle>Kā es jūtos šodien?</SectionTitle>
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-6">
         {CHECKIN_FEELINGS.map((f) => (
